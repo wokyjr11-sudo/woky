@@ -1,0 +1,1201 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>woky car dealership| Premium Cars</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #e63946;
+      --dark: #0b0d10;
+      --dark-2: #15181d;
+      --light: #f5f5f5;
+      --gray: #9ca3af;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: #111827;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(11, 13, 16, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.72)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80")
+        center/cover;
+      display: flex;
+      align-items: center;
+      padding: 100px 7% 60px;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero-content small {
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 80px);
+      line-height: 1;
+      margin: 18px 0;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: #ddd;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 15px 28px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #c92735;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      margin-left: 10px;
+      background: transparent;
+      border: 1px solid white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: black;
+    }
+
+    /* SECTION */
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: var(--primary);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: #6b7280;
+      margin-top: 10px;
+    }
+
+    /* FILTERS */
+    .filters {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .filters input:focus,
+    .filters select:focus {
+      border-color: var(--primary);
+    }
+
+    /* CARS */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .car-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      transition: .3s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0,0,0,.13);
+    }
+
+    .car-image {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .car-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .car-card:hover .car-image img {
+      transform: scale(1.06);
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary);
+      color: white;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .car-info {
+      padding: 22px;
+    }
+
+    .car-info h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .car-info .type {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .specs {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 13px 0;
+      margin-bottom: 18px;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .details-btn {
+      border: none;
+      background: #111827;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .details-btn:hover {
+      background: var(--primary);
+    }
+
+    .no-results {
+      text-align: center;
+      grid-column: 1/-1;
+      padding: 40px;
+      color: #777;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--dark);
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .about-content small {
+      color: var(--primary);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .about-content h2 {
+      font-size: 42px;
+      margin: 15px 0;
+    }
+
+    .about-content p {
+      color: #bbb;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      background: var(--dark-2);
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .feature strong {
+      display: block;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .feature span {
+      color: #999;
+      font-size: 13px;
+    }
+
+    /* CONTACT */
+    .contact-container {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 30px;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+    .contact-info {
+      background: var(--dark);
+      color: white;
+    }
+
+    .contact-info h3 {
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      margin: 20px 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .contact-form h3 {
+      margin-bottom: 20px;
+      font-size: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #07090c;
+      color: #aaa;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer span {
+      color: var(--primary);
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 650px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      animation: popup .25s ease;
+    }
+
+    @keyframes popup {
+      from {
+        opacity: 0;
+        transform: scale(.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 25px;
+    }
+
+    .modal-body h2 {
+      margin-bottom: 10px;
+    }
+
+    .modal-body p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .close-modal {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      width: 35px;
+      height: 35px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .car-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 15px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .car-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      section {
+        padding: 70px 5%;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">woky jnr <span>LUX</span></div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#inventory">Inventory</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" id="menuBtn">☰</div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <small>Premium Automotive Dealer</small>
+
+      <h1>
+        Find Your<br />
+        <span>Dream Car.</span>
+      </h1>
+
+      <p>
+        Discover premium vehicles selected for performance, comfort,
+        reliability, and style. Your next car is waiting for you.
+      </p>
+
+      <a href="#inventory" class="btn">Browse Inventory</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+  </section>
+
+
+  <!-- INVENTORY -->
+  <section id="inventory">
+    <div class="section-title">
+      <small>Our Collection</small>
+      <h2>Featured Vehicles</h2>
+      <p>Explore our latest selection of quality vehicles.</p>
+    </div>
+
+    <!-- SEARCH / FILTER -->
+    <div class="filters">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by car name..."
+      />
+
+      <select id="typeFilter">
+        <option value="all">All Types</option>
+        <option value="SUV">SUV</option>
+        <option value="Sedan">Sedan</option>
+        <option value="Sports">Sports</option>
+        <option value="Electric">Electric</option>
+      </select>
+
+      <select id="priceFilter">
+        <option value="all">Any Price</option>
+        <option value="30000">Under $30,000</option>
+        <option value="50000">Under $50,000</option>
+        <option value="80000">Under $80,000</option>
+      </select>
+    </div>
+
+    <div class="car-grid" id="carGrid"></div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80"
+        alt="Luxury car"
+      />
+    </div>
+
+    <div class="about-content">
+      <small>WHY AUTOLUX?</small>
+
+      <h2>Drive With Confidence</h2>
+
+      <p>
+        At AutoLux Motors, we make buying your next vehicle simple,
+        transparent, and enjoyable. Every vehicle in our collection
+        is carefully selected and inspected.
+      </p>
+
+      <p>
+        Whether you're looking for a practical family SUV, an elegant
+        sedan, or a high-performance sports car, our team is here to
+        help you find the right vehicle.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <strong>✓ Quality Vehicles</strong>
+          <span>Carefully inspected cars</span>
+        </div>
+
+        <div class="feature">
+          <strong>✓ Easy Financing</strong>
+          <span>Flexible payment options</span>
+        </div>
+
+        <div class="feature">
+          <strong>✓ Trusted Service</strong>
+          <span>Professional customer support</span>
+        </div>
+
+        <div class="feature">
+          <strong>✓ Great Prices</strong>
+          <span>Competitive market pricing</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="section-title">
+      <small>Get In Touch</small>
+      <h2>Contact Us</h2>
+      <p>Have questions? Our team is ready to help.</p>
+    </div>
+
+    <div class="contact-container">
+
+      <div class="contact-info">
+        <h3>AutoLux Motors</h3>
+
+        <p>
+          Visit our dealership or contact us today to schedule
+          a test drive.
+        </p>
+
+        <div class="contact-item">
+          <strong>Address</strong>
+          123 Motor Avenue, Your City
+        </div>
+
+        <div class="contact-item">
+          <strong>Phone</strong>
+          +234 7040331713
+        </div>
+
+        <div class="contact-item">
+          <strong>Email</strong>
+          wokyjr11@gmail.com
+        </div>
+
+        <div class="contact-item">
+          <strong>Opening Hours</strong>
+          Mon - Sat: 8:00 AM - 6:00 PM
+        </div>
+      </div>
+
+
+      <form class="contact-form" id="contactForm">
+        <h3>Send Us A Message</h3>
+
+        <div class="form-group">
+          <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <input
+            type="email"
+            id="email"
+            placeholder="Your Email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+          />
+        </div>
+
+        <div class="form-group">
+          <textarea
+            id="message"
+            placeholder="How can we help you?"
+            required
+          ></textarea>
+        </div>
+
+        <button class="btn" type="submit">
+          Send Message
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 <span>AutoLux Motors</span>. All Rights Reserved.
+  </footer>
+
+
+  <!-- CAR DETAILS MODAL -->
+  <div class="modal" id="carModal">
+
+    <div class="modal-content">
+
+      <button class="close-modal" id="closeModal">
+        ×
+      </button>
+
+      <img id="modalImage" src="" alt="Car" />
+
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <br />
+
+        <strong id="modalPrice"></strong>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+    // =========================
+    // CAR DATA
+    // =========================
+
+    const cars = [
+      {
+        name: "BMW M4 Competition",
+        type: "Sports",
+        year: 2024,
+        mileage: "8,500 km",
+        transmission: "Automatic",
+        price: 78500,
+        image:
+          "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "A powerful luxury sports coupe combining aggressive performance, premium comfort and modern technology."
+      },
+
+      {
+        name: "Mercedes-Benz GLE",
+        type: "SUV",
+        year: 2023,
+        mileage: "15,200 km",
+        transmission: "Automatic",
+        price: 69500,
+        image:
+          "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "A sophisticated SUV offering excellent comfort, advanced technology and confident road performance."
+      },
+
+      {
+        name: "Tesla Model 3",
+        type: "Electric",
+        year: 2024,
+        mileage: "6,200 km",
+        transmission: "Automatic",
+        price: 42900,
+        image:
+          "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "A modern electric sedan with impressive range, quick acceleration and an advanced minimalist interior."
+      },
+
+      {
+        name: "Toyota Camry",
+        type: "Sedan",
+        year: 2023,
+        mileage: "22,100 km",
+        transmission: "Automatic",
+        price: 29800,
+        image:
+          "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "A dependable and comfortable sedan designed for everyday driving with excellent efficiency."
+      },
+
+      {
+        name: "Range Rover Sport",
+        type: "SUV",
+        year: 2024,
+        mileage: "10,400 km",
+        transmission: "Automatic",
+        price: 89900,
+        image:
+          "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "A premium performance SUV combining luxury, capability and powerful driving dynamics."
+      },
+
+      {
+        name: "Porsche 911 Carrera",
+        type: "Sports",
+        year: 2022,
+        mileage: "12,800 km",
+        transmission: "Automatic",
+        price: 108000,
+        image:
+          "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=80",
+        description:
+          "An iconic sports car delivering exceptional handling, thrilling acceleration and timeless design."
+      }
+    ];
+
+
+    // =========================
+    // DISPLAY CARS
+    // =========================
+
+    const carGrid = document.getElementById("carGrid");
+
+    function displayCars(carList) {
+
+      carGrid.innerHTML = "";
+
+      if (carList.length === 0) {
+        carGrid.innerHTML = `
+          <div class="no-results">
+            <h3>No vehicles found</h3>
+            <p>Try changing your search or filters.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      carList.forEach((car, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "car-card";
+
+        card.innerHTML = `
+          <div class="car-image">
+
+            <img
+              src="${car.image}"
+              alt="${car.name}"
+            />
+
+            <span class="badge">
+              ${car.type}
+            </span>
+
+          </div>
+
+          <div class="car-info">
+
+            <h3>${car.name}</h3>
+
+            <div class="type">
+              ${car.year} • Premium Vehicle
+            </div>
+
+            <div class="specs">
+              <span>🚗 ${car.mileage}</span>
+              <span>⚙ ${car.transmission}</span>
+            </div>
+
+            <div class="price-row">
+
+              <div class="price">
+                $${car.price.toLocaleString()}
+              </div>
+
+              <button
+                class="details-btn"
+                onclick="showDetails(${index})"
+              >
+                Details
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+        carGrid.appendChild(card);
+      });
+    }
+
+
+    // Initial display
+    displayCars(cars);
+
+
+    // =========================
+    // FILTER SYSTEM
+    // =========================
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+    const typeFilter =
+      document.getElementById("typeFilter");
+
+    const priceFilter =
+      document.getElementById("priceFilter");
+
+
+    function filterCars() {
+
+      const search =
+        searchInput.value.toLowerCase();
+
+      const type =
+        typeFilter.value;
+
+      const maxPrice =
+        priceFilter.value;
+
+
+      const filteredCars = cars.filter(car => {
+
+        const matchesSearch =
+          car.name.toLowerCase().includes(search);
+
+        const matchesType =
+          type === "all" || car.type === type;
+
+        const matchesPrice =
+          maxPrice === "all" ||
+          car.price <= Number(maxPrice);
+
+        return (
+          matchesSearch &&
+          matchesType &&
+          matchesPrice
+        );
+      });
+
+
+      displayCars(filteredCars);
+    }
+
+
+    searchInput.addEventListener(
+      "input",
+      filterCars
+    );
+
+    typeFilter.addEventListener(
+      "change",
+      filterCars
+    );
+
+    priceFilter.addEventListener(
+      "change",
+      filterCars
+    );
+
+
+    // =========================
+    // MODAL
+    // =========================
+
+    const modal =
+      document.getElementById("carModal");
+
+    const modalImage =
+      document.getElementById("modalImage");
+
+    const modalTitle =
+      document.getElementById("modalTitle");
+
+    const modalDescription =
+      document.getElementById("modalDescription");
+
+    const modalPrice =
+      document.getElementById("modalPrice");
+
+    const closeModal =
+      document.getElementById("closeModal");
+
+
+    function showDetails(index) {
+
+      const car = cars[index];
+
+      modalImage.src = car.image;
+
+      modalTitle.textContent =
+        car.name;
+
+      modalDescription.textContent =
+        car.description;
+
+      modalPrice.textContent =
+        "$" + car.price.toLocaleString();
+
+      modal.classList.add("active");
+    }
+
+
+    closeModal.addEventListener(
+      "click",
+      () => {
+        modal.classList.remove("active");
+      }
+    );
+
+
+    modal.addEventListener(
+      "click",
+      (event) => {
+
+        if (event.target === modal) {
+          modal.classList.remove("active");
+        }
+
+      }
+    );
+
+
+    // =========================
+    // MOBILE MENU
+    // =========================
+
+    const menuBtn =
+      document.getElementById("menuBtn");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+
+    menuBtn.addEventListener(
+      "click",
+      () => {
+        navLinks.classList.toggle("active");
+      }
+    );
+
+
+    document.querySelectorAll(
+      ".nav-links a"
+    ).forEach(link => {
+
+      link.addEventListener(
+        "click",
+        () => {
+          navLinks.classList.remove("active");
+        }
+      );
+
+    });
+
+
+    // =========================
+    // CONTACT FORM
+    // =========================
+
+    const contactForm =
+      document.getElementById("contactForm");
+
+
+    contactForm.addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("name").value;
+
+        alert(
+          `Thanks ${name}! Your message has been received.`
+        );
+
+        contactForm.reset();
+      }
+    );
+  </script>
+
+</body>
+</html>
+```
